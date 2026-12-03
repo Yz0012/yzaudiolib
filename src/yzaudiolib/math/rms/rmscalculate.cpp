@@ -5,19 +5,36 @@
 #pragma once
 
 #include "yzaudiolib/math/rms/rmscalculate.h"
+#include "yzaudiolib/math/rms/rmsdatablock.h"
+
+#include <cmath>
 
 namespace yzaudiolib::math::rms
 {
 	template <typename T>
-	int RmsCalculate<T>::setSample(const T* const sample, int begin, int end)
+	int RmsCalculate<T>::calculateRms(RmsDataBlock<T> datablock)
 	{
-		return 546515;
-	}
+		int begin = datablock.begin;
+		int end = datablock.end;
+		const T* const sample = datablock.sample;
 
-	template <typename T>
-	int RmsCalculate<T>::calculateRms()
-	{
-		return 221212;
+		if (end <= begin) return 1;
+
+		float rms = 0.0;
+		float allSampleSquare = 0.0;
+		float averageAllSampleSquare = 0.0;
+		float numSample = end - begin;
+
+		for (size_t i = begin; i < end; ++i)
+		{
+			T sampleSquare = sample[i] * sample[i];
+			allSampleSquare += sampleSquare;
+		}
+
+		averageAllSampleSquare = allSampleSquare / numSample;
+		rms = std::sqrt(averageAllSampleSquare);
+
+		return 0;
 	}
 
 	template <typename T>

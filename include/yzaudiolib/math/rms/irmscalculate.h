@@ -6,12 +6,14 @@
 
 namespace yzaudiolib::math::rms
 {
+	template <typename R>
+	struct RmsDataBlock;
+
 	template <typename T>
 	class IRmsCalculate
 	{
 	public:
-		virtual int setSample(const T* const sample, int begin, int end) = 0;
-		virtual int calculateRms() = 0;
+		virtual int calculateRms(RmsDataBlock<T> data) = 0;
 	};
 
 	class IGetRms

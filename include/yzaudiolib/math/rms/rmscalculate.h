@@ -8,12 +8,14 @@
 
 namespace yzaudiolib::math::rms
 {
+	template <typename R>
+	struct RmsDataBlock;
+
 	template <typename T>
 	class RmsCalculate : public IRmsCalculate<T>, public IGetRms
 	{
 	public:
-		int setSample(const T* const sample, int begin, int end) override;
-		int calculateRms() override;
+		int calculateRms(RmsDataBlock<T> data) override;
 
 		float getRms() const noexcept override;
 	private:
