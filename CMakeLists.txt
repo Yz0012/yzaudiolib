@@ -10,3 +10,5 @@ target_include_directories(yzaudiolib PUBLIC
     $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
     $<INSTALL_INTERFACE:include>
 )
+
+target_compile_features(yzaudiolib PUBLIC cxx_std_17)

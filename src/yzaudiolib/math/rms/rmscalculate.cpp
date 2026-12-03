@@ -4,7 +4,7 @@
 
 #pragma once
 
-#include "rmscalculate.h"
+#include "yzaudiolib/math/rms/rmscalculate.h"
 
 namespace yzaudiolib::math::rms
 {
