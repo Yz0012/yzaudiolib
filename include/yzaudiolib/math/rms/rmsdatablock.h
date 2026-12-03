@@ -9,7 +9,7 @@ namespace yzaudiolib::math::rms
 	template <typename R>
 	struct RmsDataBlock
 	{
-		const T* const sample;
+		const R* const sample;
 		int begin;
 		int end;
 	};
