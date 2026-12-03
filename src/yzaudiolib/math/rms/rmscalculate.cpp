@@ -34,6 +34,8 @@ namespace yzaudiolib::math::rms
 		averageAllSampleSquare = allSampleSquare / numSample;
 		rms = std::sqrt(averageAllSampleSquare);
 
+		rms_ = rms;
+
 		return 0;
 	}
 
