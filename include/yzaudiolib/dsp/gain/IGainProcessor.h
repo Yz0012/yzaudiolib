@@ -4,7 +4,7 @@
 
 #pragma once
 
-#include "yzaudiolib/IYAudioProcessor.h"
+#include "yzaudiolib/iyaudioprocessor.h"
 
 #include "yzaudiolib/iaudio/receive_vst3_audio.h"
 #include "yzaudiolib/params/array_params_pointer.h"
