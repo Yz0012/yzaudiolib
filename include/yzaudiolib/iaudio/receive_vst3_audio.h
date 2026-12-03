@@ -6,8 +6,6 @@ template <typename T>
 class ReceiveVst3Audio
 {
 public:
-	virtual ~ReceiveVst3Audio() = default;
-
 	virtual int process(const T* const* input,
 		T* const* output,
 		const int numSamples,
