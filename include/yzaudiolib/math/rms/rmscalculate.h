@@ -19,4 +19,7 @@ namespace yzaudiolib::math::rms
 	private:
 		float rms_ = 0.0f;
 	};
+
+	template class RmsCalculate<float>;
+	template class RmsCalculate<double>;
 }
